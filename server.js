@@ -237,6 +237,7 @@ async function extractProjects(areaLabel, results, lang) {
     `Write field values in this language (ISO code): ${lang}.`,
     'Return ONLY a JSON array. Each item: {"name","what","status","category","address","locationLabel","city","state","timeline","costSize","developer","sourceUrl","sourceLabel"}.',
     '"what" is 1-3 sentences on what is being built. "status" is like "Under construction", "Planned" or "Opening soon".',
+    '"category" is exactly one of: "Dining" (restaurants, bars, cafes, food halls — anything whose main business is serving food or drink), "Entertainment", "Sports", "Government" (city, county, state or federal buildings and facilities), "Retail" (stores and shopping), "Housing" (homes, apartments, residential), "Healthcare", "Industrial", "Roads & Transit", "Hotel", "Parks & Recreation", "Education", "Mixed-Use" (genuinely mixed, e.g. housing plus retail), or "Other".',
     'Only include real, specific construction projects supported by a result; use that result\'s URL as sourceUrl. Use "" for unknown fields. No commentary.',
     'SEARCH RESULTS:',
     ...results.map((r, i) => `[${i + 1}] ${r.title}\n${r.url}\n${r.text}`),
