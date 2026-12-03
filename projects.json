@@ -2349,7 +2349,7 @@
    "geocodeSource": "census"
   }
  ],
- "updatedAt": "2026-12-03T17:24:16.959Z",
+ "updatedAt": "2026-12-03T17:25:00.577Z",
  "tips": [
   {
    "id": "tip_mx7r0y0bzuwkz",
@@ -2369,6 +2369,16 @@
    "location": "TEST 2 from Edison — CORS check, delete on sight",
    "what": "Second test tip checking the browser path",
    "name": "Edison (test)",
+   "status": "new"
+  },
+  {
+   "id": "tip_mx7trw2pyfn34",
+   "receivedAt": "2026-12-03T17:25:00.577Z",
+   "city": "St. Cloud",
+   "state": "MN",
+   "location": "TEST from builder diagnosis - ignore",
+   "what": "Testing tip endpoint",
+   "name": "Builder test",
    "status": "new"
   }
  ]
