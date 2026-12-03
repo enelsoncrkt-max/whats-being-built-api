@@ -60,6 +60,7 @@ let db;
 try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
 catch { db = { projects: [] }; }
 if (!Array.isArray(db.projects)) db.projects = [];
+if (!Array.isArray(db.tips)) db.tips = [];
 function save() {
   db.updatedAt = new Date().toISOString();
   fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 1));
@@ -84,6 +85,13 @@ async function hydrateFromGithub() {
     const j = await fetchJson(`${githubContentsUrl()}?ref=${GITHUB_BRANCH}`, { headers: githubHeaders() });
     const remote = JSON.parse(Buffer.from(String(j.content || '').replace(/\s/g, ''), 'base64').toString('utf8'));
     const rp = Array.isArray(remote.projects) ? remote.projects : [];
+    const rt = Array.isArray(remote.tips) ? remote.tips : [];
+    if (rt.length) {
+      const tipIds = new Set(db.tips.map(t => t.id));
+      let tAdded = 0;
+      for (const t of rt) { if (t && t.id && !tipIds.has(t.id)) { db.tips.push(t); tipIds.add(t.id); tAdded++; } }
+      if (tAdded) { save(); console.log(`[persist] hydrated ${tAdded} tip(s) from GitHub (total ${db.tips.length})`); }
+    }
     if (!rp.length) return;
     const byKey = new Map(db.projects.map(p => [projectKey(p), p]));
     let added = 0;
@@ -373,15 +381,40 @@ async function handleResearch(body) {
   }
 }
 
+// User-submitted tips ("Know what's going here? Drop a tip"). Tips are
+// collected privately for review — they are NOT published automatically.
+// They ride the same store as projects (db.tips inside projects.json), so
+// the existing GitHub persistence keeps them durable.
+async function handleTip(body) {
+  const clean = (v, n) => String(v == null ? '' : v).slice(0, n).trim();
+  const tip = {
+    id: 'tip_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    receivedAt: new Date().toISOString(),
+    city: clean(body.city, 80),
+    state: clean(body.state, 40),
+    location: clean(body.location, 200),
+    what: clean(body.what, 500),
+    name: clean(body.name, 80),
+    status: 'new',
+  };
+  if (!tip.what || !(tip.location || tip.city)) {
+    return [400, { error: 'a tip needs "what" and a "location" (or "city")' }];
+  }
+  db.tips.push(tip);
+  save();
+  scheduleGithubPush();
+  return [200, { ok: true, tipId: tip.id, tips: db.tips.length }];
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'OPTIONS') return send(res, 204, {});
     if (req.method === 'GET' && url.pathname === '/health') {
-      return send(res, 200, { ok: true, service: 'whats-being-built', projects: db.projects.length, research: researchState(), persist: GITHUB_TOKEN ? 'github' : 'local-only' });
+      return send(res, 200, { ok: true, service: 'whats-being-built', projects: db.projects.length, tips: db.tips.length, research: researchState(), persist: GITHUB_TOKEN ? 'github' : 'local-only' });
     }
     if (req.method === 'GET' && url.pathname === '/') {
-      return send(res, 200, { service: "What's Being Built — research brain", endpoints: ['GET /health', 'GET /api/projects?city=&state=&q=&lang=&country=', 'POST /api/identify {query, lang?, country?}', 'POST /api/research {city, state} or {lat, lng} (+ lang?, country?)'] });
+      return send(res, 200, { service: "What's Being Built — research brain", endpoints: ['GET /health', 'GET /api/projects?city=&state=&q=&lang=&country=', 'POST /api/identify {query, lang?, country?}', 'POST /api/research {city, state} or {lat, lng} (+ lang?, country?)', 'POST /api/tip {location, what, city?, state?, name?}'] });
     }
     if (req.method === 'GET' && url.pathname === '/api/projects') {
       const city = url.searchParams.get('city'), state = url.searchParams.get('state');
@@ -397,6 +430,10 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'POST' && url.pathname === '/api/identify') {
       const [code, payload] = await handleIdentify(await readBody(req));
+      return send(res, code, payload);
+    }
+    if (req.method === 'POST' && url.pathname === '/api/tip') {
+      const [code, payload] = await handleTip(await readBody(req));
       return send(res, code, payload);
     }
     if (req.method === 'POST' && url.pathname === '/api/research') {
