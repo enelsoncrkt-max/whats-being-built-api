@@ -2349,5 +2349,17 @@
    "geocodeSource": "census"
   }
  ],
- "updatedAt": "2026-11-29T21:53:03.547Z"
+ "updatedAt": "2026-12-03T16:08:04.139Z",
+ "tips": [
+  {
+   "id": "tip_mx7r0y0bzuwkz",
+   "receivedAt": "2026-12-03T16:08:04.139Z",
+   "city": "Sartell",
+   "state": "MN",
+   "location": "TEST TIP from Edison — delete on sight",
+   "what": "End-to-end test of the tip inbox, not a real tip",
+   "name": "Edison (test)",
+   "status": "new"
+  }
+ ]
 }
