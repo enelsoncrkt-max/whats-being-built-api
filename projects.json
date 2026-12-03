@@ -2349,7 +2349,7 @@
    "geocodeSource": "census"
   }
  ],
- "updatedAt": "2026-12-03T16:08:04.139Z",
+ "updatedAt": "2026-12-03T17:24:16.959Z",
  "tips": [
   {
    "id": "tip_mx7r0y0bzuwkz",
@@ -2358,6 +2358,16 @@
    "state": "MN",
    "location": "TEST TIP from Edison — delete on sight",
    "what": "End-to-end test of the tip inbox, not a real tip",
+   "name": "Edison (test)",
+   "status": "new"
+  },
+  {
+   "id": "tip_mx7tqyf3o12zp",
+   "receivedAt": "2026-12-03T17:24:16.959Z",
+   "city": "Sartell",
+   "state": "MN",
+   "location": "TEST 2 from Edison — CORS check, delete on sight",
+   "what": "Second test tip checking the browser path",
    "name": "Edison (test)",
    "status": "new"
   }
