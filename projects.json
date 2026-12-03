@@ -2626,7 +2626,7 @@
    "country": "US"
   }
  ],
- "updatedAt": "2026-12-03T22:32:26.170Z",
+ "updatedAt": "2026-12-03T22:37:59.919Z",
  "tips": [
   {
    "id": "tip_mx7r0y0bzuwkz",
@@ -2656,6 +2656,16 @@
    "location": "TEST from builder diagnosis - ignore",
    "what": "Testing tip endpoint",
    "name": "Builder test",
+   "status": "new"
+  },
+  {
+   "id": "tip_mx84yeb3nw2zr",
+   "receivedAt": "2026-12-03T22:37:59.919Z",
+   "city": "St. Cloud",
+   "state": "MN",
+   "location": "TEST diagnostic - please ignore",
+   "what": "TEST tip from app repair check 2026-12-03",
+   "name": "Muse test",
    "status": "new"
   }
  ]
