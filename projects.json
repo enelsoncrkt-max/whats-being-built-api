@@ -2710,7 +2710,7 @@
    "country": "US"
   }
  ],
- "updatedAt": "2026-12-04T14:43:44.542Z",
+ "updatedAt": "2026-12-04T15:17:23.192Z",
  "tips": [
   {
    "id": "tip_mx7r0y0bzuwkz",
@@ -2750,6 +2750,16 @@
    "location": "TEST diagnostic - please ignore",
    "what": "TEST tip from app repair check 2026-12-03",
    "name": "Muse test",
+   "status": "new"
+  },
+  {
+   "id": "tip_mx94nm9j1gaus",
+   "receivedAt": "2026-12-04T15:17:23.191Z",
+   "city": "Rome",
+   "state": "GA",
+   "location": "2nd St s 56301",
+   "what": "A restaurant named Amelia's italia",
+   "name": "Eli Nelson",
    "status": "new"
   }
  ]
