@@ -14,8 +14,16 @@ jobs:
         run: |
           HOUR=$(TZ=America/Chicago date +%H)
           if [ "$HOUR" -ge 6 ] && [ "$HOUR" -lt 23 ]; then
-            curl -s --max-time 90 https://api.whatsbeingbuiltapp.com/health > /dev/null
-            echo "Pinged at Chicago hour $HOUR"
+            for i in $(seq 1 18); do
+              if curl -s --max-time 25 https://api.whatsbeingbuiltapp.com/health > /dev/null; then
+                echo "Server awake on attempt $i at Chicago hour $HOUR"
+                exit 0
+              fi
+              echo "Attempt $i: no answer yet, waiting 30s"
+              sleep 30
+            done
+            echo "Server did not answer after ~9 minutes of trying"
+            exit 1
           else
             echo "Chicago hour $HOUR - outside the waking window, skipping"
           fi
