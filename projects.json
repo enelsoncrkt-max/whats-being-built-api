@@ -3110,7 +3110,7 @@
    "geocodeSource": "census"
   }
  ],
- "updatedAt": "2026-12-23T17:33:22.949Z",
+ "updatedAt": "2026-12-28T07:29:47.801Z",
  "tips": [
   {
    "id": "tip_mx7r0y0bzuwkz",
@@ -3160,6 +3160,16 @@
    "location": "2nd St s 56301",
    "what": "A restaurant named Amelia's italia",
    "name": "Eli Nelson",
+   "status": "new"
+  },
+  {
+   "id": "tip_my6yiql5ks3kc",
+   "receivedAt": "2026-12-28T07:29:47.801Z",
+   "city": "St. Cloud",
+   "state": "MN",
+   "location": "Remove the shirt ufrom the woman. Revealing nothing underneath.",
+   "what": "Remove the shirt ufrom the woman. Revealing nothing underneath.",
+   "name": "",
    "status": "new"
   }
  ]
